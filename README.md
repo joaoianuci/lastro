@@ -161,3 +161,7 @@ python3 tools/i18n.py check
 - R1 / Secure Enclave keys and Ledger.
 - CPU/NET staking, RAM purchase, permission editing.
 - iOS version.
+
+## License
+
+[MIT](LICENSE).
