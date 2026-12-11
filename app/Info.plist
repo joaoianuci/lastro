@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>pt-BR</string>
+    <key>CFBundleLocalizations</key>
+    <array><string>pt-BR</string><string>en</string><string>es</string><string>zh-Hans</string><string>hi</string><string>ar</string><string>fr</string><string>ru</string><string>ja</string><string>de</string></array>
+    <key>CFBundleName</key><string>Lastro</string>
+    <key>CFBundleDisplayName</key><string>Lastro</string>
+    <key>CFBundleIdentifier</key><string>app.lastro.wallet</string>
+    <key>CFBundleExecutable</key><string>Lastro</string>
+    <key>CFBundleIconFile</key><string>Lastro</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>26.0</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.finance</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key><string>Pedido de assinatura Antelope</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>CFBundleURLSchemes</key>
+            <array><string>esr</string><string>esr-anchor</string><string>anchor</string></array>
+        </dict>
+    </array>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+</dict>
+</plist>

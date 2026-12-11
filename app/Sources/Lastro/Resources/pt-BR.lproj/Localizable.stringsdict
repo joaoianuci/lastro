@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>accounts_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>%ld contas</string>
+			<key>one</key>
+			<string>%ld conta</string>
+			<key>other</key>
+			<string>%ld contas</string>
+		</dict>
+	</dict>
+	<key>accounts_imported</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>%ld contas importadas</string>
+			<key>one</key>
+			<string>%ld conta importada</string>
+			<key>other</key>
+			<string>%ld contas importadas</string>
+		</dict>
+	</dict>
+	<key>burn_nfts_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>Queimar %ld NFTs</string>
+			<key>one</key>
+			<string>Queimar %ld NFT</string>
+			<key>other</key>
+			<string>Queimar %ld NFTs</string>
+		</dict>
+	</dict>
+	<key>import_skipped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>%ld ignoradas por falta de dados da rede.</string>
+			<key>one</key>
+			<string>%ld ignorada por falta de dados da rede.</string>
+			<key>other</key>
+			<string>%ld ignoradas por falta de dados da rede.</string>
+		</dict>
+	</dict>
+	<key>networks_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>%ld redes</string>
+			<key>one</key>
+			<string>%ld rede</string>
+			<key>other</key>
+			<string>%ld redes</string>
+		</dict>
+	</dict>
+	<key>selected_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>%ld selecionados</string>
+			<key>one</key>
+			<string>%ld selecionado</string>
+			<key>other</key>
+			<string>%ld selecionados</string>
+		</dict>
+	</dict>
+	<key>send_nfts_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>Enviar %ld NFTs</string>
+			<key>one</key>
+			<string>Enviar %ld NFT</string>
+			<key>other</key>
+			<string>Enviar %ld NFTs</string>
+		</dict>
+	</dict>
+	<key>with_key_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>%ld com chave</string>
+			<key>one</key>
+			<string>%ld com chave</string>
+			<key>other</key>
+			<string>%ld com chave</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

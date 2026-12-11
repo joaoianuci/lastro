@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Marca da Lastro: anel com a metade de baixo cheia. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M54,32 A22,22 0 1,1 53.99,32 Z" android:strokeWidth="5">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:startX="32" android:startY="32" android:endX="76" android:endY="76" android:type="linear">
+                <item android:offset="0" android:color="#5B6CFF" /><item android:offset="1" android:color="#19C6C8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M39.6,53.2 C45,50.6 55,56.4 68.4,52.8 A14.5,14.5 0 0,1 39.6,53.2 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="32" android:startY="32" android:endX="76" android:endY="76" android:type="linear">
+                <item android:offset="0" android:color="#5B6CFF" /><item android:offset="1" android:color="#19C6C8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

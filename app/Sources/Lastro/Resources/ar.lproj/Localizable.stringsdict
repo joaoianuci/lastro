@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>accounts_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld حسابات</string>
+			<key>many</key>
+			<string>%ld حسابًا</string>
+			<key>one</key>
+			<string>%ld حساب</string>
+			<key>other</key>
+			<string>%ld حساب</string>
+			<key>two</key>
+			<string>%ld حسابان</string>
+			<key>zero</key>
+			<string>%ld حساب</string>
+		</dict>
+	</dict>
+	<key>accounts_imported</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>تم استيراد %ld حسابات</string>
+			<key>many</key>
+			<string>تم استيراد %ld حسابًا</string>
+			<key>one</key>
+			<string>تم استيراد %ld حساب</string>
+			<key>other</key>
+			<string>تم استيراد %ld حساب</string>
+			<key>two</key>
+			<string>تم استيراد %ld حسابين</string>
+			<key>zero</key>
+			<string>تم استيراد %ld حساب</string>
+		</dict>
+	</dict>
+	<key>burn_nfts_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>حرق %ld NFT</string>
+			<key>many</key>
+			<string>حرق %ld NFT</string>
+			<key>one</key>
+			<string>حرق %ld NFT</string>
+			<key>other</key>
+			<string>حرق %ld NFT</string>
+			<key>two</key>
+			<string>حرق %ld NFT</string>
+			<key>zero</key>
+			<string>حرق %ld NFT</string>
+		</dict>
+	</dict>
+	<key>import_skipped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>تم تجاهل %ld حسابات لنقص بيانات الشبكة.</string>
+			<key>many</key>
+			<string>تم تجاهل %ld حسابًا لنقص بيانات الشبكة.</string>
+			<key>one</key>
+			<string>تم تجاهل %ld حساب لنقص بيانات الشبكة.</string>
+			<key>other</key>
+			<string>تم تجاهل %ld حساب لنقص بيانات الشبكة.</string>
+			<key>two</key>
+			<string>تم تجاهل %ld حسابين لنقص بيانات الشبكة.</string>
+			<key>zero</key>
+			<string>تم تجاهل %ld حساب لنقص بيانات الشبكة.</string>
+		</dict>
+	</dict>
+	<key>networks_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld شبكات</string>
+			<key>many</key>
+			<string>%ld شبكة</string>
+			<key>one</key>
+			<string>%ld شبكة</string>
+			<key>other</key>
+			<string>%ld شبكة</string>
+			<key>two</key>
+			<string>%ld شبكتان</string>
+			<key>zero</key>
+			<string>%ld شبكة</string>
+		</dict>
+	</dict>
+	<key>selected_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>تم تحديد %ld</string>
+			<key>many</key>
+			<string>تم تحديد %ld</string>
+			<key>one</key>
+			<string>تم تحديد %ld</string>
+			<key>other</key>
+			<string>تم تحديد %ld</string>
+			<key>two</key>
+			<string>تم تحديد %ld</string>
+			<key>zero</key>
+			<string>تم تحديد %ld</string>
+		</dict>
+	</dict>
+	<key>send_nfts_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>إرسال %ld NFT</string>
+			<key>many</key>
+			<string>إرسال %ld NFT</string>
+			<key>one</key>
+			<string>إرسال %ld NFT</string>
+			<key>other</key>
+			<string>إرسال %ld NFT</string>
+			<key>two</key>
+			<string>إرسال %ld NFT</string>
+			<key>zero</key>
+			<string>إرسال %ld NFT</string>
+		</dict>
+	</dict>
+	<key>with_key_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld بمفتاح</string>
+			<key>many</key>
+			<string>%ld بمفتاح</string>
+			<key>one</key>
+			<string>%ld بمفتاح</string>
+			<key>other</key>
+			<string>%ld بمفتاح</string>
+			<key>two</key>
+			<string>%ld بمفتاح</string>
+			<key>zero</key>
+			<string>%ld بمفتاح</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

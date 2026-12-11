@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>accounts_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld аккаунта</string>
+			<key>many</key>
+			<string>%ld аккаунтов</string>
+			<key>one</key>
+			<string>%ld аккаунт</string>
+			<key>other</key>
+			<string>%ld аккаунта</string>
+		</dict>
+	</dict>
+	<key>accounts_imported</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>Импортировано %ld аккаунта</string>
+			<key>many</key>
+			<string>Импортировано %ld аккаунтов</string>
+			<key>one</key>
+			<string>Импортирован %ld аккаунт</string>
+			<key>other</key>
+			<string>Импортировано %ld аккаунта</string>
+		</dict>
+	</dict>
+	<key>burn_nfts_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>Сжечь %ld NFT</string>
+			<key>many</key>
+			<string>Сжечь %ld NFT</string>
+			<key>one</key>
+			<string>Сжечь %ld NFT</string>
+			<key>other</key>
+			<string>Сжечь %ld NFT</string>
+		</dict>
+	</dict>
+	<key>import_skipped</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld пропущено: нет данных о сети.</string>
+			<key>many</key>
+			<string>%ld пропущено: нет данных о сети.</string>
+			<key>one</key>
+			<string>%ld пропущен: нет данных о сети.</string>
+			<key>other</key>
+			<string>%ld пропущено: нет данных о сети.</string>
+		</dict>
+	</dict>
+	<key>networks_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld сети</string>
+			<key>many</key>
+			<string>%ld сетей</string>
+			<key>one</key>
+			<string>%ld сеть</string>
+			<key>other</key>
+			<string>%ld сети</string>
+		</dict>
+	</dict>
+	<key>selected_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>Выбрано %ld</string>
+			<key>many</key>
+			<string>Выбрано %ld</string>
+			<key>one</key>
+			<string>Выбран %ld</string>
+			<key>other</key>
+			<string>Выбрано %ld</string>
+		</dict>
+	</dict>
+	<key>send_nfts_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>Отправить %ld NFT</string>
+			<key>many</key>
+			<string>Отправить %ld NFT</string>
+			<key>one</key>
+			<string>Отправить %ld NFT</string>
+			<key>other</key>
+			<string>Отправить %ld NFT</string>
+		</dict>
+	</dict>
+	<key>with_key_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld с ключом</string>
+			<key>many</key>
+			<string>%ld с ключом</string>
+			<key>one</key>
+			<string>%ld с ключом</string>
+			<key>other</key>
+			<string>%ld с ключом</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

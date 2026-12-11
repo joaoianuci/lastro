@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idiomas que o Lastro oferece na configuração "Idioma do app" do Android 13+. pt-BR é o padrão (res/values). -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="pt-BR" />
+    <locale android:name="en" />
+    <locale android:name="es" />
+    <locale android:name="zh-Hans" />
+    <locale android:name="hi" />
+    <locale android:name="ar" />
+    <locale android:name="fr" />
+    <locale android:name="ru" />
+    <locale android:name="ja" />
+    <locale android:name="de" />
+</locale-config>
