@@ -168,6 +168,8 @@ Multisig end to end on WAX Testnet (this one **broadcasts** on the testnet; see 
 cd core && cargo test --test msig_testnet -- --ignored --nocapture
 ```
 
+Checked by hand on a Galaxy A55 with the test app (Lastro Dev), WAX Testnet, 2026-12-11, only through the screens and the fingerprint: sign in to a site from an `esr://` link; sign and broadcast a site request (a token transfer); approve and execute a multisig proposal. The links come from `cargo test --test devlinks print_phone_links -- --ignored --nocapture`.
+
 Translations (every key present in all 10 languages, with matching placeholders):
 
 ```bash

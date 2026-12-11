@@ -285,11 +285,18 @@ fn add_phone_key_to_b() {
     let phone = PublicKey::parse(&std::env::var("LASTRO_PHONE_KEY").expect("LASTRO_PHONE_KEY")).unwrap();
     let b_info = chain::get_account(NODE, B).unwrap();
     let current = b_info.permissions.iter().find(|p| p.name == "active").unwrap().keys.clone();
-    if current.contains(&phone.to_legacy()) {
-        println!("a chave do celular já está em {B}@active");
+    let has_phone = current.contains(&phone.to_legacy());
+    let kb = vault::load(&current[0]).unwrap();
+    // B não tinha WAX: 1 WAX de A, para os pedidos de site no celular poderem transferir.
+    if balance(B).is_empty() {
+        let a_info = chain::get_account(NODE, A).unwrap();
+        let ka = vault::load(&a_info.permissions.iter().find(|p| p.name == "active").unwrap().keys[0]).unwrap();
+        push(A, "active", vec![transfer(A, B, "1.00000000 WAX")], &ka);
+    }
+    if has_phone {
+        println!("a chave do celular já está em {B}@active; saldo {}", balance(B));
         return;
     }
-    let kb = vault::load(&current[0]).unwrap();
     let mut keys = vec![kb.public(), phone];
     keys.sort_by(|x, y| x.0.cmp(&y.0));
     let refs: Vec<&PublicKey> = keys.iter().collect();

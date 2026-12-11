@@ -97,3 +97,42 @@ fn print_dev_material() {
     w.varuint(0);
     println!("TAKEOVER {}", link(2, w));
 }
+
+/// Links para provar no celular, pelos botões: login e uma transferência pequena no WAX Testnet
+/// que o próprio app transmite (flag broadcast). O assinante é o placeholder do ESR (a conta escolhida).
+#[test]
+#[ignore]
+fn print_phone_links() {
+    let n = |x: &str| name_to_u64(x).unwrap();
+    let mut w = Writer::new();
+    chain(&mut w);
+    w.varuint(3);
+    w.u64(n("lojadeteste"));
+    w.u8(0);
+    w.u8(0);
+    w.string("");
+    w.varuint(1);
+    w.string("scope");
+    w.bytes(b"Lastro button test");
+    println!("LOGIN {}", link(3, w));
+
+    let mut pay = Writer::new();
+    pay.u64(1);
+    pay.u64(n("lastromsig1a"));
+    pay.i64(10_000); // 0.00010000 WAX
+    pay.u64(0x0000_0000_5841_5708); // 8,WAX
+    pay.string("lastro esr button test");
+    let mut w = Writer::new();
+    chain(&mut w);
+    w.varuint(0); // uma ação
+    w.u64(n("eosio.token"));
+    w.u64(n("transfer"));
+    w.varuint(1);
+    w.u64(1);
+    w.u64(2);
+    w.bytes(&pay.buf);
+    w.u8(1); // broadcast
+    w.string("");
+    w.varuint(0);
+    println!("TX {}", link(2, w));
+}
