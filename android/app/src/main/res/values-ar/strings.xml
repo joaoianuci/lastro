@@ -83,7 +83,7 @@
     <string name="error_watch_only">حساب للقراءة فقط.</string>
     <string name="expires_at">تنتهي الصلاحية في %1$s UTC</string>
     <string name="from">من</string>
-    <string name="gauge_usage">%1$s من %2$s %3$s</string>
+    <string name="gauge_usage">⁦%1$s⁩ من ⁦%2$s %3$s⁩</string>
     <string name="history">السجل</string>
     <string name="history_of">سجل %1$s</string>
     <string name="identity_confirmed">تم تأكيد الهوية</string>

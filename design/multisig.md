@@ -126,8 +126,9 @@ accepts it (for example, an authority three levels deep), `exec` still works.
   reuses `ActionListView`/`ActionList`, `signTransaction` and `broadcastTransaction` instead of changing
   `TransactionSheet`.
 - Proposal validity between 1 hour and 30 days, 7 days by default.
-- Screens, warnings and threshold notes follow the interface language (10 languages). Error messages
-  coming from the Rust core are in Portuguese or English only.
+- Screens follow the interface language (10 languages). Warnings and threshold notes produced by the
+  Rust core come in Portuguese for Portuguese and in English for every other language; the core's
+  error messages are still in Portuguese only.
 
 ## Out of scope
 

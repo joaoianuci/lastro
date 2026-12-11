@@ -108,7 +108,7 @@ WAX, WAX Testnet, EOS and Telos come preconfigured. On Android, **Settings** hol
 
 The interface follows the system language: Portuguese, English, Spanish, Simplified Chinese, Hindi, Arabic (right to left), French, Russian, Japanese and German. On Android you can also pick a language for Lastro alone in the system's app settings. Account names, actions and amounts always read left to right.
 
-<img src="docs/img/android/12-languages.png" width="600" alt="German, Japanese and Arabic">
+<img src="docs/img/android/12-languages.png" width="600" alt="Russian, Japanese and Arabic">
 
 To help translate, see [i18n/TRANSLATING.md](i18n/TRANSLATING.md).
 
@@ -185,7 +185,8 @@ python3 tools/i18n.py check
 
 - Multisig: discovering other people's proposals (needs an indexer), off-chain partial signatures, and authorities more than one level deep.
 - Generic actions for any contract from its ABI (today: token transfer, NFT send and burn, and whatever a site requests).
-- Messages returned by the Rust core are in Portuguese or English only.
+- Text produced by the Rust core: security warnings and multisig notes come in Portuguese or English (English for the other eight languages); error messages are in Portuguese only.
+- macOS in Arabic: the text is translated, but the window is not yet mirrored right to left (Android is).
 - R1 / Secure Enclave keys and Ledger.
 - CPU/NET staking, RAM purchase, permission editing.
 - iOS version.
