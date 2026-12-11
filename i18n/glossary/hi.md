@@ -22,6 +22,16 @@
 | delete | मिटाएँ | |
 | store/save | सेव करना | |
 | import | इंपोर्ट करना | |
+| proposal | प्रस्ताव | Multisig (eosio.msig) |
+| propose | प्रस्ताव रखना | Multisig (eosio.msig) |
+| proposer | प्रस्तावक | Multisig (eosio.msig) |
+| approve / approval | मंज़ूर करना / मंज़ूरी | Multisig (eosio.msig) |
+| withdraw approval | मंज़ूरी वापस लेना | Multisig (eosio.msig) |
+| execute | एक्ज़ीक्यूट करना | Multisig (eosio.msig) |
+| threshold | थ्रेशोल्ड | Multisig (eosio.msig) |
+| weight | वज़न | Multisig (eosio.msig) |
+| inner transaction | अंदरूनी ट्रांज़ैक्शन | Multisig (eosio.msig) |
+| action | ऐक्शन | Multisig (eosio.msig) |
 
 ## Conventions
 - Buttons use the polite imperative (-एँ / करें): "खाता जोड़ें".

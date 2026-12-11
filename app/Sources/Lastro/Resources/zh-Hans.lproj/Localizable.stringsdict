@@ -58,6 +58,34 @@
 			<string>%ld 个因缺少网络信息而跳过。</string>
 		</dict>
 	</dict>
+	<key>msig_initial_actions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>other</key>
+			<string>来自发送页面的 %ld 个操作。检查时会显示每个操作的解码内容。</string>
+		</dict>
+	</dict>
+	<key>msig_valid_days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>other</key>
+			<string>有效期 %ld 天</string>
+		</dict>
+	</dict>
 	<key>networks_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

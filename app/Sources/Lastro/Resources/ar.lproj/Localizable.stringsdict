@@ -98,6 +98,54 @@
 			<string>تم تجاهل %ld حساب لنقص بيانات الشبكة.</string>
 		</dict>
 	</dict>
+	<key>msig_initial_actions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld إجراءات من صفحة الإرسال. تعرض المراجعة كل إجراء بعد فك ترميزه.</string>
+			<key>many</key>
+			<string>%ld إجراءً من صفحة الإرسال. تعرض المراجعة كل إجراء بعد فك ترميزه.</string>
+			<key>one</key>
+			<string>%ld إجراء من صفحة الإرسال. تعرض المراجعة كل إجراء بعد فك ترميزه.</string>
+			<key>other</key>
+			<string>%ld إجراء من صفحة الإرسال. تعرض المراجعة كل إجراء بعد فك ترميزه.</string>
+			<key>two</key>
+			<string>%ld إجراءان من صفحة الإرسال. تعرض المراجعة كل إجراء بعد فك ترميزه.</string>
+			<key>zero</key>
+			<string>%ld إجراء من صفحة الإرسال. تعرض المراجعة كل إجراء بعد فك ترميزه.</string>
+		</dict>
+	</dict>
+	<key>msig_valid_days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>صالح لمدة %ld أيام</string>
+			<key>many</key>
+			<string>صالح لمدة %ld يومًا</string>
+			<key>one</key>
+			<string>صالح لمدة %ld يوم</string>
+			<key>other</key>
+			<string>صالح لمدة %ld يوم</string>
+			<key>two</key>
+			<string>صالح لمدة %ld يومين</string>
+			<key>zero</key>
+			<string>صالح لمدة %ld يوم</string>
+		</dict>
+	</dict>
 	<key>networks_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

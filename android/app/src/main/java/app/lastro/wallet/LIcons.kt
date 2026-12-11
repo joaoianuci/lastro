@@ -24,5 +24,6 @@ object LIcons {
     val ChevronDown = icon("chevron", "M7 10l5 5l5-5")
     val User = icon("user", "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18ZM12 7.5a3 3 0 1 0 0 6a3 3 0 0 0 0-6ZM6.3 18.5a6.5 6.5 0 0 1 11.4 0")
     val Check = icon("check", "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18ZM8 12.5l2.8 2.8L16 9.5")
+    val Group = icon("group", "M9 4.5a3 3 0 1 0 0 6a3 3 0 0 0 0-6ZM3.5 19a5.5 5.5 0 0 1 11 0M16 5a2.5 2.5 0 0 1 0 5M17.5 14a4.5 4.5 0 0 1 3 4.5")
     val Warning = icon("warning", "M12 4L21 19.5H3ZM12 10v4.5M12 17.2h.01")
 }

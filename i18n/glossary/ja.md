@@ -23,6 +23,15 @@
 | signing request | pedido de assinatura | 署名リクエスト | |
 | threshold | limiar | しきい値 | |
 | Keychain | Keychain | Keychain | 訳さない |
+| proposal | proposta | 提案 | Multisig (eosio.msig) |
+| propose | propor | 提案する | Multisig (eosio.msig) |
+| proposer | proponente | 提案者 | Multisig (eosio.msig) |
+| approve / approval | aprovar / aprovação | 承認 | Multisig (eosio.msig) |
+| withdraw approval | retirar aprovação | 承認を取り消す | Multisig (eosio.msig) |
+| execute | executar | 実行 | Multisig (eosio.msig) |
+| weight | peso | 重み | Multisig (eosio.msig) |
+| inner transaction | transação interna | 内部トランザクション | Multisig (eosio.msig) |
+| action | ação | アクション | Multisig (eosio.msig) |
 
 ## 訳さないもの
 Lastro、Anchor、Anchor Link、WharfKit、Keychain、Touch ID、AtomicAssets、macOS、Android、Mac、JSON、NFT、WAX、`esr://`、`PVT_K1_`、`5…`、アカウント名・コントラクト名・アクション名・ネットワーク名。

@@ -23,6 +23,16 @@ One term per concept; use it everywhere in `ar.json`.
 | token | توكن (pl. توكنات) | Not "رمز", which is reserved for symbol (símbolo). |
 | request (pedido) | طلب | Signing request: طلب توقيع. |
 | irreversible | لا يمكن التراجع عنه | Badge: "لا رجعة فيه". |
+| proposal (proposta) | مقترح | Multisig (eosio.msig) |
+| propose (propor) | اقتراح | Multisig (eosio.msig) |
+| proposer (proponente) | مقدّم المقترح | Multisig (eosio.msig) |
+| approve / approval (aprovar / aprovação) | موافقة | Multisig (eosio.msig) |
+| withdraw approval (retirar aprovação) | سحب الموافقة | Multisig (eosio.msig) |
+| execute (executar) | تنفيذ | Multisig (eosio.msig) |
+| threshold (limiar) | الحد | Multisig (eosio.msig) |
+| weight (peso) | وزن | Multisig (eosio.msig) |
+| inner transaction (transação interna) | المعاملة الداخلية | Multisig (eosio.msig) |
+| action (ação) | إجراء | Multisig (eosio.msig) |
 
 ## Not translated
 Lastro, Anchor, Anchor Link, WharfKit, Keychain, Touch ID, AtomicAssets, macOS, Android, Mac, Ledger, JSON, NFT, WAX, API, ID, Chain ID, `esr://`, `PVT_K1_`, `5…`; account, action, contract and network names.

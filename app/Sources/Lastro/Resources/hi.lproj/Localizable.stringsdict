@@ -66,6 +66,38 @@
 			<string>नेटवर्क डेटा न होने से %ld छोड़े गए।</string>
 		</dict>
 	</dict>
+	<key>msig_initial_actions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>भेजने की शीट से %ld ऐक्शन। समीक्षा में हर ऐक्शन डिकोड करके दिखाया जाता है।</string>
+			<key>other</key>
+			<string>भेजने की शीट से %ld ऐक्शन। समीक्षा में हर ऐक्शन डिकोड करके दिखाया जाता है।</string>
+		</dict>
+	</dict>
+	<key>msig_valid_days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld दिन के लिए मान्य</string>
+			<key>other</key>
+			<string>%ld दिनों के लिए मान्य</string>
+		</dict>
+	</dict>
 	<key>networks_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

@@ -243,11 +243,34 @@ pub fn prepare(
             got: info.chain_id,
         });
     }
-    let header = header_from_info(&info, expire_seconds)?;
     let actions = requests
         .iter()
         .map(|r| r.build(actor, permission))
         .collect::<Result<Vec<_>>>()?;
+    prepare_built(&info, actor, permission, actions, expire_seconds)
+}
+
+/// Busca a rede e confere o chain id (passo comum a toda transação montada aqui).
+pub fn checked_info(endpoint: &str, expected_chain_id: &str) -> Result<ChainInfo> {
+    let info = get_info(endpoint)?;
+    if !info.chain_id.eq_ignore_ascii_case(expected_chain_id) {
+        return Err(CoreError::ChainMismatch { expected: expected_chain_id.to_string(), got: info.chain_id });
+    }
+    Ok(info)
+}
+
+/// Empacota ações já montadas com TAPoS de `info`. A revisão sai das mesmas ações.
+pub fn prepare_built(
+    info: &ChainInfo,
+    actor: &str,
+    permission: &str,
+    actions: Vec<tx::Action>,
+    expire_seconds: u32,
+) -> Result<PreparedTx> {
+    if !(30..=3600).contains(&expire_seconds) {
+        return Err(CoreError::InvalidTransaction("validade entre 30 s e 1 h".into()));
+    }
+    let header = header_from_info(info, expire_seconds)?;
     let packed = tx::pack_transaction(&header, &actions, actor, permission)?;
     Ok(PreparedTx {
         chain_id: info.chain_id.to_lowercase(),

@@ -343,7 +343,7 @@ fn resolve_auth(a: Auth, signer: Auth) -> Auth {
     }
 }
 
-fn takeover_warning(account: &str, name: &str) -> Option<String> {
+pub(crate) fn takeover_warning(account: &str, name: &str) -> Option<String> {
     if account != "eosio" {
         return None;
     }

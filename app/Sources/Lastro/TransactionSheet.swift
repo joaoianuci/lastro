@@ -19,6 +19,7 @@ struct TransactionSheet: View {
     @State private var prepared: PreparedTx?
     @State private var working = false
     @State private var error: String?
+    @State private var proposing = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -37,6 +38,7 @@ struct TransactionSheet: View {
         .frame(width: 560)
         .frame(minHeight: 380)
         .task { await prepare() }
+        .sheet(isPresented: $proposing) { NewProposalView(initial: requests) }
     }
 
     @ViewBuilder
@@ -94,6 +96,8 @@ struct TransactionSheet: View {
                 Spacer()
             case .review(let tx):
                 Button(L("cancel"), role: .cancel, action: onClose)
+                Button(L("msig_propose_instead")) { proposing = true }
+                    .help(L("msig_propose_instead_help"))
                 Spacer()
                 if model.account?.watchOnly == true {
                     Text(L("watch_only_cannot_sign"))

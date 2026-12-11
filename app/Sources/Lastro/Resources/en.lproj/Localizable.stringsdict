@@ -66,6 +66,38 @@
 			<string>%ld skipped due to missing network data.</string>
 		</dict>
 	</dict>
+	<key>msig_initial_actions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld action from the send sheet. The review shows each one decoded.</string>
+			<key>other</key>
+			<string>%ld actions from the send sheet. The review shows each one decoded.</string>
+		</dict>
+	</dict>
+	<key>msig_valid_days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>Valid for %ld day</string>
+			<key>other</key>
+			<string>Valid for %ld days</string>
+		</dict>
+	</dict>
 	<key>networks_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

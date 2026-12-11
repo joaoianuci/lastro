@@ -74,6 +74,42 @@
 			<string>%ld omitidas por falta de datos de la red.</string>
 		</dict>
 	</dict>
+	<key>msig_initial_actions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>%ld acciones de la hoja de envío. La revisión muestra cada una decodificada.</string>
+			<key>one</key>
+			<string>%ld acción de la hoja de envío. La revisión muestra cada una decodificada.</string>
+			<key>other</key>
+			<string>%ld acciones de la hoja de envío. La revisión muestra cada una decodificada.</string>
+		</dict>
+	</dict>
+	<key>msig_valid_days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>Válida por %ld días</string>
+			<key>one</key>
+			<string>Válida por %ld día</string>
+			<key>other</key>
+			<string>Válida por %ld días</string>
+		</dict>
+	</dict>
 	<key>networks_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

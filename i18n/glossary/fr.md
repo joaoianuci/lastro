@@ -22,5 +22,14 @@ Vouvoiement. Boutons à l’infinitif. Apostrophe typographique (’).
 | pedido (request) | demande | Demande de signature. |
 | limiar (threshold) | seuil | |
 | digital (fingerprint) | empreinte digitale / empreinte | |
+| proposta (proposal) | proposition | Multisig (eosio.msig) |
+| propor (propose) | proposer | Multisig (eosio.msig) |
+| proponente (proposer) | proposant | Multisig (eosio.msig) |
+| aprovar / aprovação (approve / approval) | approuver / approbation | Multisig (eosio.msig) |
+| retirar aprovação (withdraw approval) | retirer l’approbation | Multisig (eosio.msig) |
+| executar (execute) | exécuter | Multisig (eosio.msig) |
+| peso (weight) | poids | Multisig (eosio.msig) |
+| transação interna (inner transaction) | transaction interne | Multisig (eosio.msig) |
+| ação (action) | action | Multisig (eosio.msig) |
 
 Non traduits : Lastro, Anchor, Anchor Link, WharfKit, Keychain, Touch ID, AtomicAssets, macOS, Android, Mac, JSON, NFT, token, memo, Chain ID, `esr://`, `PVT_K1_`, `5…`. Mint, Schema et Template (AtomicAssets) restent en anglais.

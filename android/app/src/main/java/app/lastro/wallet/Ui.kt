@@ -112,7 +112,7 @@ import java.text.NumberFormat
 import java.util.Date
 
 private enum class Tab(@StringRes val title: Int) {
-    Wallet(R.string.tab_wallet), Nfts(R.string.nfts), History(R.string.history), Settings(R.string.tab_settings)
+    Wallet(R.string.tab_wallet), Nfts(R.string.nfts), History(R.string.history), Multisig(R.string.tab_multisig), Settings(R.string.tab_settings)
 }
 
 /** Dados da rede (contas, ações, quantias, ids) sempre da esquerda para a direita, mesmo em árabe. */
@@ -164,10 +164,10 @@ fun LastroApp(model: AppModel, activity: FragmentActivity, startTab: String?) {
             },
             bottomBar = {
                 NavigationBar(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)) {
-                    val icons = listOf(LIcons.Wallet, LIcons.Nfts, LIcons.History, LIcons.Settings)
+                    val icons = listOf(LIcons.Wallet, LIcons.Nfts, LIcons.History, LIcons.Group, LIcons.Settings)
                     Tab.entries.forEachIndexed { index, item ->
                         NavigationBarItem(selected = tab == item, onClick = { tab = item },
-                            icon = { Icon(icons[index], null) }, label = { Text(stringResource(item.title), fontSize = 11.sp) },
+                            icon = { Icon(icons[index], null) }, label = { TabLabel(stringResource(item.title)) },
                             colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
                                 selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.onSurface,
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -185,6 +185,7 @@ fun LastroApp(model: AppModel, activity: FragmentActivity, startTab: String?) {
                         model.account == null -> Welcome({ addingAccount = true }, { importingAnchor = true })
                         current == Tab.Wallet -> WalletScreen(model) { tx = it }
                         current == Tab.Nfts -> NftScreen(model) { tx = it }
+                        current == Tab.Multisig -> MultisigScreen(model, activity)
                         else -> HistoryScreen(model, null)
                     }
                 }
@@ -368,6 +369,7 @@ private fun TransactionSheet(model: AppModel, activity: FragmentActivity, reques
     var doneId by remember { mutableStateOf<String?>(null) }
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var proposing by remember { mutableStateOf(false) }
 
     LaunchedEffect(request) {
         try {
@@ -415,6 +417,7 @@ private fun TransactionSheet(model: AppModel, activity: FragmentActivity, reques
                 }
                 val signedTx = signed
                 if (tx != null && signedTx == null) {
+                    OutlinedButton(onClick = { proposing = true }, enabled = !working, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.msig_propose)) }
                     Button(enabled = !working && model.canSign(account), modifier = Modifier.weight(1f), onClick = {
                         scope.launch {
                             working = true
@@ -452,6 +455,7 @@ private fun TransactionSheet(model: AppModel, activity: FragmentActivity, reques
             }
         }
     }
+    if (proposing) NewProposalSheet(model, activity, request.actions) { proposing = false; onClose() }
 }
 
 // ---------------- NFTs ----------------
@@ -658,9 +662,12 @@ private fun SettingsScreen(model: AppModel, onAdd: () -> Unit, onImport: () -> U
             Text(stringResource(R.string.accounts_and_keys,
                 pluralStringResource(R.plurals.accounts_count, model.accounts.size, model.accounts.size),
                 pluralStringResource(R.plurals.keys_stored, keys, keys)))
-            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onImport) { Text(stringResource(R.string.anchor_import)) }
-                FilledTonalButton(onClick = onAdd) { Text(stringResource(R.string.add_account)) }
+            // Em linha quando cabe; senão um embaixo do outro (alemão e russo são longos).
+            @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+            androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onImport) { Text(stringResource(R.string.anchor_import), maxLines = 1) }
+                FilledTonalButton(onClick = onAdd) { Text(stringResource(R.string.add_account), maxLines = 1) }
             }
             model.account?.let { current ->
                 TextButton(onClick = { model.remove(current) }) { Text(stringResource(R.string.remove_from_list, current.name)) }
@@ -704,5 +711,19 @@ fun NetworkPicker(model: AppModel, selected: Network, onSelect: (Network) -> Uni
                     .background(if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
                     .clickable { onSelect(network) }.padding(horizontal = 10.dp, vertical = 6.dp))
         }
+    }
+}
+
+/** Rótulo da barra inferior numa linha só: encolhe a fonte quando a palavra é longa ("Einstellungen"). */
+@Composable
+private fun TabLabel(text: String) {
+    androidx.compose.foundation.layout.BoxWithConstraints {
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+        val max = constraints.maxWidth
+        // Mede com o estilo real do rótulo (o item selecionado fica em negrito).
+        val style = androidx.compose.material3.LocalTextStyle.current.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+        var size = 11f
+        while (size > 8f && measurer.measure(text, style.copy(fontSize = size.sp), maxLines = 1).size.width > max) size -= 0.5f
+        Text(text, fontSize = size.sp, maxLines = 1, softWrap = false)
     }
 }

@@ -22,5 +22,14 @@ Español neutro, apto para Latinoamérica. Tuteo ("tú"). Botones en infinitivo.
 | pedido (request) | solicitud | Solicitud de firma. |
 | limiar (threshold) | umbral | |
 | digital (fingerprint) | huella digital / huella | |
+| proposta (proposal) | propuesta | Multisig (eosio.msig) |
+| propor (propose) | proponer | Multisig (eosio.msig) |
+| proponente (proposer) | proponente | Multisig (eosio.msig) |
+| aprovar / aprovação (approve / approval) | aprobar / aprobación | Multisig (eosio.msig) |
+| retirar aprovação (withdraw approval) | retirar aprobación | Multisig (eosio.msig) |
+| executar (execute) | ejecutar | Multisig (eosio.msig) |
+| peso (weight) | peso | Multisig (eosio.msig) |
+| transação interna (inner transaction) | transacción interna | Multisig (eosio.msig) |
+| ação (action) | acción | Multisig (eosio.msig) |
 
 No se traducen: Lastro, Anchor, Anchor Link, WharfKit, Keychain, Touch ID, AtomicAssets, macOS, Android, Mac, JSON, NFT, token, memo, Chain ID, `esr://`, `PVT_K1_`, `5…`. Mint, Schema y Template (AtomicAssets) se mantienen en inglés.

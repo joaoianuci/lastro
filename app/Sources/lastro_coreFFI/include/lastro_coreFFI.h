@@ -298,6 +298,37 @@ RustBuffer uniffi_lastro_core_fn_func_esr_resolve(RustBuffer uri, RustBuffer end
 int8_t uniffi_lastro_core_fn_func_is_valid_account_name(RustBuffer name, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PLAN
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PLAN
+RustBuffer uniffi_lastro_core_fn_func_msig_plan(RustBuffer endpoint, RustBuffer actor, RustBuffer permission, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PREPARE
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PREPARE
+RustBuffer uniffi_lastro_core_fn_func_msig_prepare(RustBuffer endpoint, RustBuffer chain_id, RustBuffer actor, RustBuffer permission, RustBuffer op, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PREPARE_PROPOSE
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PREPARE_PROPOSE
+RustBuffer uniffi_lastro_core_fn_func_msig_prepare_propose(RustBuffer endpoint, RustBuffer chain_id, RustBuffer proposer, RustBuffer proposer_permission, RustBuffer target_actor, RustBuffer target_permission, RustBuffer actions, RustBuffer proposal_name, uint32_t expire_seconds, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PROPOSAL
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PROPOSAL
+RustBuffer uniffi_lastro_core_fn_func_msig_proposal(RustBuffer endpoint, RustBuffer chain_id, RustBuffer proposer, RustBuffer proposal_name, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PROPOSALS
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_PROPOSALS
+RustBuffer uniffi_lastro_core_fn_func_msig_proposals(RustBuffer endpoint, RustBuffer proposer, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_RANDOM_PROPOSAL_NAME
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_MSIG_RANDOM_PROPOSAL_NAME
+RustBuffer uniffi_lastro_core_fn_func_msig_random_proposal_name(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_NFT_ASSETS
 #define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_FN_FUNC_NFT_ASSETS
 RustBuffer uniffi_lastro_core_fn_func_nft_assets(RustBuffer api, RustBuffer owner, RustBuffer collection, RustBuffer search, uint32_t page, uint32_t limit, RustCallStatus *_Nonnull out_status
@@ -682,6 +713,42 @@ uint16_t uniffi_lastro_core_checksum_func_esr_resolve(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_IS_VALID_ACCOUNT_NAME
 #define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_IS_VALID_ACCOUNT_NAME
 uint16_t uniffi_lastro_core_checksum_func_is_valid_account_name(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PLAN
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PLAN
+uint16_t uniffi_lastro_core_checksum_func_msig_plan(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PREPARE
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PREPARE
+uint16_t uniffi_lastro_core_checksum_func_msig_prepare(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PREPARE_PROPOSE
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PREPARE_PROPOSE
+uint16_t uniffi_lastro_core_checksum_func_msig_prepare_propose(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PROPOSAL
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PROPOSAL
+uint16_t uniffi_lastro_core_checksum_func_msig_proposal(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PROPOSALS
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_PROPOSALS
+uint16_t uniffi_lastro_core_checksum_func_msig_proposals(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_RANDOM_PROPOSAL_NAME
+#define UNIFFI_FFIDEF_UNIFFI_LASTRO_CORE_CHECKSUM_FUNC_MSIG_RANDOM_PROPOSAL_NAME
+uint16_t uniffi_lastro_core_checksum_func_msig_random_proposal_name(void
     
 );
 #endif

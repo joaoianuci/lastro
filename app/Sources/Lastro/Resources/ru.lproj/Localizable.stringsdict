@@ -82,6 +82,46 @@
 			<string>%ld пропущено: нет данных о сети.</string>
 		</dict>
 	</dict>
+	<key>msig_initial_actions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld действия из окна отправки. При проверке каждое показано в декодированном виде.</string>
+			<key>many</key>
+			<string>%ld действий из окна отправки. При проверке каждое показано в декодированном виде.</string>
+			<key>one</key>
+			<string>%ld действие из окна отправки. При проверке каждое показано в декодированном виде.</string>
+			<key>other</key>
+			<string>%ld действия из окна отправки. При проверке каждое показано в декодированном виде.</string>
+		</dict>
+	</dict>
+	<key>msig_valid_days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>Действует %ld дня</string>
+			<key>many</key>
+			<string>Действует %ld дней</string>
+			<key>one</key>
+			<string>Действует %ld день</string>
+			<key>other</key>
+			<string>Действует %ld дня</string>
+		</dict>
+	</dict>
 	<key>networks_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

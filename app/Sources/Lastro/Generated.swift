@@ -1321,6 +1321,560 @@ public func FfiConverterTypeKeyAccount_lift(_ buf: RustBuffer) throws -> KeyAcco
 }
 
 
+public struct MsigApproval: Equatable, Hashable {
+    public var level: String
+    public var time: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(level: String, time: String) {
+        self.level = level
+        self.time = time
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension MsigApproval: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeMsigApproval: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MsigApproval {
+        return
+            try MsigApproval(
+                level: FfiConverterString.read(from: &buf), 
+                time: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: MsigApproval, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.level, into: &buf)
+        FfiConverterString.write(value.time, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeMsigApproval_lift(_ buf: RustBuffer) throws -> MsigApproval {
+    return try FfiConverterTypeMsigApproval.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeMsigApproval_lower(_ value: MsigApproval) -> RustBuffer {
+    return FfiConverterTypeMsigApproval.lower(value)
+}
+
+
+public struct MsigAuthStatus: Equatable, Hashable {
+    public var authority: String
+    public var threshold: UInt32
+    public var approvedWeight: UInt32
+    public var satisfied: Bool
+    public var entries: [MsigEntry]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(authority: String, threshold: UInt32, approvedWeight: UInt32, satisfied: Bool, entries: [MsigEntry]) {
+        self.authority = authority
+        self.threshold = threshold
+        self.approvedWeight = approvedWeight
+        self.satisfied = satisfied
+        self.entries = entries
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension MsigAuthStatus: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeMsigAuthStatus: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MsigAuthStatus {
+        return
+            try MsigAuthStatus(
+                authority: FfiConverterString.read(from: &buf), 
+                threshold: FfiConverterUInt32.read(from: &buf), 
+                approvedWeight: FfiConverterUInt32.read(from: &buf), 
+                satisfied: FfiConverterBool.read(from: &buf), 
+                entries: FfiConverterSequenceTypeMsigEntry.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: MsigAuthStatus, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.authority, into: &buf)
+        FfiConverterUInt32.write(value.threshold, into: &buf)
+        FfiConverterUInt32.write(value.approvedWeight, into: &buf)
+        FfiConverterBool.write(value.satisfied, into: &buf)
+        FfiConverterSequenceTypeMsigEntry.write(value.entries, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeMsigAuthStatus_lift(_ buf: RustBuffer) throws -> MsigAuthStatus {
+    return try FfiConverterTypeMsigAuthStatus.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeMsigAuthStatus_lower(_ value: MsigAuthStatus) -> RustBuffer {
+    return FfiConverterTypeMsigAuthStatus.lower(value)
+}
+
+
+public struct MsigEntry: Equatable, Hashable {
+    /**
+     * "conta@permissão" ou a chave pública.
+     */
+    public var label: String
+    public var weight: UInt32
+    public var approved: Bool
+    /**
+     * Por que a entrada não conta, ou como foi satisfeita ("" se nada a dizer).
+     */
+    public var note: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * "conta@permissão" ou a chave pública.
+         */label: String, weight: UInt32, approved: Bool, 
+        /**
+         * Por que a entrada não conta, ou como foi satisfeita ("" se nada a dizer).
+         */note: String) {
+        self.label = label
+        self.weight = weight
+        self.approved = approved
+        self.note = note
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension MsigEntry: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeMsigEntry: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MsigEntry {
+        return
+            try MsigEntry(
+                label: FfiConverterString.read(from: &buf), 
+                weight: FfiConverterUInt32.read(from: &buf), 
+                approved: FfiConverterBool.read(from: &buf), 
+                note: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: MsigEntry, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.label, into: &buf)
+        FfiConverterUInt32.write(value.weight, into: &buf)
+        FfiConverterBool.write(value.approved, into: &buf)
+        FfiConverterString.write(value.note, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeMsigEntry_lift(_ buf: RustBuffer) throws -> MsigEntry {
+    return try FfiConverterTypeMsigEntry.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeMsigEntry_lower(_ value: MsigEntry) -> RustBuffer {
+    return FfiConverterTypeMsigEntry.lower(value)
+}
+
+
+public struct MsigPlan: Equatable, Hashable {
+    public var authority: String
+    public var threshold: UInt32
+    /**
+     * Maior peso de uma única chave: se alcança o limiar, quem tem essa chave assina sozinho.
+     */
+    public var keyWeight: UInt32
+    /**
+     * Peso que as contas pedidas podem alcançar.
+     */
+    public var reachableWeight: UInt32
+    public var requested: [String]
+    public var canPropose: Bool
+    public var notes: [String]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(authority: String, threshold: UInt32, 
+        /**
+         * Maior peso de uma única chave: se alcança o limiar, quem tem essa chave assina sozinho.
+         */keyWeight: UInt32, 
+        /**
+         * Peso que as contas pedidas podem alcançar.
+         */reachableWeight: UInt32, requested: [String], canPropose: Bool, notes: [String]) {
+        self.authority = authority
+        self.threshold = threshold
+        self.keyWeight = keyWeight
+        self.reachableWeight = reachableWeight
+        self.requested = requested
+        self.canPropose = canPropose
+        self.notes = notes
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension MsigPlan: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeMsigPlan: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MsigPlan {
+        return
+            try MsigPlan(
+                authority: FfiConverterString.read(from: &buf), 
+                threshold: FfiConverterUInt32.read(from: &buf), 
+                keyWeight: FfiConverterUInt32.read(from: &buf), 
+                reachableWeight: FfiConverterUInt32.read(from: &buf), 
+                requested: FfiConverterSequenceString.read(from: &buf), 
+                canPropose: FfiConverterBool.read(from: &buf), 
+                notes: FfiConverterSequenceString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: MsigPlan, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.authority, into: &buf)
+        FfiConverterUInt32.write(value.threshold, into: &buf)
+        FfiConverterUInt32.write(value.keyWeight, into: &buf)
+        FfiConverterUInt32.write(value.reachableWeight, into: &buf)
+        FfiConverterSequenceString.write(value.requested, into: &buf)
+        FfiConverterBool.write(value.canPropose, into: &buf)
+        FfiConverterSequenceString.write(value.notes, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeMsigPlan_lift(_ buf: RustBuffer) throws -> MsigPlan {
+    return try FfiConverterTypeMsigPlan.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeMsigPlan_lower(_ value: MsigPlan) -> RustBuffer {
+    return FfiConverterTypeMsigPlan.lower(value)
+}
+
+
+public struct MsigPrepared: Equatable, Hashable {
+    /**
+     * A transação externa a assinar (propose/approve/unapprove/exec/cancel).
+     */
+    public var prepared: PreparedTx
+    /**
+     * A transação interna da proposta, decodificada dos bytes cujo hash vale.
+     */
+    public var inner: PreparedTx
+    public var warnings: [String]
+    /**
+     * Hash que vai dentro do `approve` (lido dos bytes montados) ou o da proposta nos outros casos.
+     */
+    public var proposalHash: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * A transação externa a assinar (propose/approve/unapprove/exec/cancel).
+         */prepared: PreparedTx, 
+        /**
+         * A transação interna da proposta, decodificada dos bytes cujo hash vale.
+         */inner: PreparedTx, warnings: [String], 
+        /**
+         * Hash que vai dentro do `approve` (lido dos bytes montados) ou o da proposta nos outros casos.
+         */proposalHash: String) {
+        self.prepared = prepared
+        self.inner = inner
+        self.warnings = warnings
+        self.proposalHash = proposalHash
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension MsigPrepared: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeMsigPrepared: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MsigPrepared {
+        return
+            try MsigPrepared(
+                prepared: FfiConverterTypePreparedTx.read(from: &buf), 
+                inner: FfiConverterTypePreparedTx.read(from: &buf), 
+                warnings: FfiConverterSequenceString.read(from: &buf), 
+                proposalHash: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: MsigPrepared, into buf: inout [UInt8]) {
+        FfiConverterTypePreparedTx.write(value.prepared, into: &buf)
+        FfiConverterTypePreparedTx.write(value.inner, into: &buf)
+        FfiConverterSequenceString.write(value.warnings, into: &buf)
+        FfiConverterString.write(value.proposalHash, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeMsigPrepared_lift(_ buf: RustBuffer) throws -> MsigPrepared {
+    return try FfiConverterTypeMsigPrepared.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeMsigPrepared_lower(_ value: MsigPrepared) -> RustBuffer {
+    return FfiConverterTypeMsigPrepared.lower(value)
+}
+
+
+public struct MsigProposal: Equatable, Hashable {
+    public var proposer: String
+    public var proposalName: String
+    public var proposalHash: String
+    /**
+     * A transação interna como revisão: `tx_id` é o próprio hash da proposta.
+     */
+    public var inner: PreparedTx
+    /**
+     * `false` quando alguma ação interna não pôde ser lida: aí só dá para cancelar ou retirar a aprovação.
+     */
+    public var decoded: Bool
+    public var warnings: [String]
+    public var requested: [MsigApproval]
+    public var provided: [MsigApproval]
+    /**
+     * Aprovações dadas que não contam mais (`invalidate`).
+     */
+    public var invalidated: [String]
+    public var auth: [MsigAuthStatus]
+    public var expired: Bool
+    public var executable: Bool
+    public var earliestExecTime: String?
+    public var delaySec: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(proposer: String, proposalName: String, proposalHash: String, 
+        /**
+         * A transação interna como revisão: `tx_id` é o próprio hash da proposta.
+         */inner: PreparedTx, 
+        /**
+         * `false` quando alguma ação interna não pôde ser lida: aí só dá para cancelar ou retirar a aprovação.
+         */decoded: Bool, warnings: [String], requested: [MsigApproval], provided: [MsigApproval], 
+        /**
+         * Aprovações dadas que não contam mais (`invalidate`).
+         */invalidated: [String], auth: [MsigAuthStatus], expired: Bool, executable: Bool, earliestExecTime: String?, delaySec: UInt32) {
+        self.proposer = proposer
+        self.proposalName = proposalName
+        self.proposalHash = proposalHash
+        self.inner = inner
+        self.decoded = decoded
+        self.warnings = warnings
+        self.requested = requested
+        self.provided = provided
+        self.invalidated = invalidated
+        self.auth = auth
+        self.expired = expired
+        self.executable = executable
+        self.earliestExecTime = earliestExecTime
+        self.delaySec = delaySec
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension MsigProposal: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeMsigProposal: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MsigProposal {
+        return
+            try MsigProposal(
+                proposer: FfiConverterString.read(from: &buf), 
+                proposalName: FfiConverterString.read(from: &buf), 
+                proposalHash: FfiConverterString.read(from: &buf), 
+                inner: FfiConverterTypePreparedTx.read(from: &buf), 
+                decoded: FfiConverterBool.read(from: &buf), 
+                warnings: FfiConverterSequenceString.read(from: &buf), 
+                requested: FfiConverterSequenceTypeMsigApproval.read(from: &buf), 
+                provided: FfiConverterSequenceTypeMsigApproval.read(from: &buf), 
+                invalidated: FfiConverterSequenceString.read(from: &buf), 
+                auth: FfiConverterSequenceTypeMsigAuthStatus.read(from: &buf), 
+                expired: FfiConverterBool.read(from: &buf), 
+                executable: FfiConverterBool.read(from: &buf), 
+                earliestExecTime: FfiConverterOptionString.read(from: &buf), 
+                delaySec: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: MsigProposal, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.proposer, into: &buf)
+        FfiConverterString.write(value.proposalName, into: &buf)
+        FfiConverterString.write(value.proposalHash, into: &buf)
+        FfiConverterTypePreparedTx.write(value.inner, into: &buf)
+        FfiConverterBool.write(value.decoded, into: &buf)
+        FfiConverterSequenceString.write(value.warnings, into: &buf)
+        FfiConverterSequenceTypeMsigApproval.write(value.requested, into: &buf)
+        FfiConverterSequenceTypeMsigApproval.write(value.provided, into: &buf)
+        FfiConverterSequenceString.write(value.invalidated, into: &buf)
+        FfiConverterSequenceTypeMsigAuthStatus.write(value.auth, into: &buf)
+        FfiConverterBool.write(value.expired, into: &buf)
+        FfiConverterBool.write(value.executable, into: &buf)
+        FfiConverterOptionString.write(value.earliestExecTime, into: &buf)
+        FfiConverterUInt32.write(value.delaySec, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeMsigProposal_lift(_ buf: RustBuffer) throws -> MsigProposal {
+    return try FfiConverterTypeMsigProposal.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeMsigProposal_lower(_ value: MsigProposal) -> RustBuffer {
+    return FfiConverterTypeMsigProposal.lower(value)
+}
+
+
+public struct MsigProposalRow: Equatable, Hashable {
+    public var proposer: String
+    public var proposalName: String
+    public var proposalHash: String
+    public var expiration: String
+    public var expired: Bool
+    public var requested: UInt32
+    public var provided: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(proposer: String, proposalName: String, proposalHash: String, expiration: String, expired: Bool, requested: UInt32, provided: UInt32) {
+        self.proposer = proposer
+        self.proposalName = proposalName
+        self.proposalHash = proposalHash
+        self.expiration = expiration
+        self.expired = expired
+        self.requested = requested
+        self.provided = provided
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension MsigProposalRow: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeMsigProposalRow: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MsigProposalRow {
+        return
+            try MsigProposalRow(
+                proposer: FfiConverterString.read(from: &buf), 
+                proposalName: FfiConverterString.read(from: &buf), 
+                proposalHash: FfiConverterString.read(from: &buf), 
+                expiration: FfiConverterString.read(from: &buf), 
+                expired: FfiConverterBool.read(from: &buf), 
+                requested: FfiConverterUInt32.read(from: &buf), 
+                provided: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: MsigProposalRow, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.proposer, into: &buf)
+        FfiConverterString.write(value.proposalName, into: &buf)
+        FfiConverterString.write(value.proposalHash, into: &buf)
+        FfiConverterString.write(value.expiration, into: &buf)
+        FfiConverterBool.write(value.expired, into: &buf)
+        FfiConverterUInt32.write(value.requested, into: &buf)
+        FfiConverterUInt32.write(value.provided, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeMsigProposalRow_lift(_ buf: RustBuffer) throws -> MsigProposalRow {
+    return try FfiConverterTypeMsigProposalRow.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeMsigProposalRow_lower(_ value: MsigProposalRow) -> RustBuffer {
+    return FfiConverterTypeMsigProposalRow.lower(value)
+}
+
+
 public struct NftAsset: Equatable, Hashable {
     public var assetId: String
     public var owner: String
@@ -2050,6 +2604,181 @@ public func FfiConverterTypeCoreError_lift(_ buf: RustBuffer) throws -> CoreErro
     return FfiConverterTypeCoreError.lower(value)
 }
 
+
+
+public enum MsigInnerAction: Equatable, Hashable {
+    
+    case typed(request: ActionRequest
+    )
+    /**
+     * Ação crua: os dados (hex) precisam decodificar por inteiro pelo ABI do contrato.
+     */
+    case raw(contract: String, action: String, dataHex: String
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension MsigInnerAction: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeMsigInnerAction: FfiConverterRustBuffer {
+    typealias SwiftType = MsigInnerAction
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MsigInnerAction {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .typed(request: try FfiConverterTypeActionRequest.read(from: &buf)
+        )
+        
+        case 2: return .raw(contract: try FfiConverterString.read(from: &buf), action: try FfiConverterString.read(from: &buf), dataHex: try FfiConverterString.read(from: &buf)
+        )
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: MsigInnerAction, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case let .typed(request):
+            writeInt(&buf, Int32(1))
+            FfiConverterTypeActionRequest.write(request, into: &buf)
+            
+        
+        case let .raw(contract,action,dataHex):
+            writeInt(&buf, Int32(2))
+            FfiConverterString.write(contract, into: &buf)
+            FfiConverterString.write(action, into: &buf)
+            FfiConverterString.write(dataHex, into: &buf)
+            
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeMsigInnerAction_lift(_ buf: RustBuffer) throws -> MsigInnerAction {
+    return try FfiConverterTypeMsigInnerAction.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeMsigInnerAction_lower(_ value: MsigInnerAction) -> RustBuffer {
+    return FfiConverterTypeMsigInnerAction.lower(value)
+}
+
+
+
+
+public enum MsigOp: Equatable, Hashable {
+    
+    case approve(proposer: String, proposalName: String, proposalHash: String
+    )
+    case unapprove(proposer: String, proposalName: String
+    )
+    case exec(proposer: String, proposalName: String, proposalHash: String
+    )
+    case cancel(proposer: String, proposalName: String
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension MsigOp: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeMsigOp: FfiConverterRustBuffer {
+    typealias SwiftType = MsigOp
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MsigOp {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .approve(proposer: try FfiConverterString.read(from: &buf), proposalName: try FfiConverterString.read(from: &buf), proposalHash: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 2: return .unapprove(proposer: try FfiConverterString.read(from: &buf), proposalName: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 3: return .exec(proposer: try FfiConverterString.read(from: &buf), proposalName: try FfiConverterString.read(from: &buf), proposalHash: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 4: return .cancel(proposer: try FfiConverterString.read(from: &buf), proposalName: try FfiConverterString.read(from: &buf)
+        )
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: MsigOp, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case let .approve(proposer,proposalName,proposalHash):
+            writeInt(&buf, Int32(1))
+            FfiConverterString.write(proposer, into: &buf)
+            FfiConverterString.write(proposalName, into: &buf)
+            FfiConverterString.write(proposalHash, into: &buf)
+            
+        
+        case let .unapprove(proposer,proposalName):
+            writeInt(&buf, Int32(2))
+            FfiConverterString.write(proposer, into: &buf)
+            FfiConverterString.write(proposalName, into: &buf)
+            
+        
+        case let .exec(proposer,proposalName,proposalHash):
+            writeInt(&buf, Int32(3))
+            FfiConverterString.write(proposer, into: &buf)
+            FfiConverterString.write(proposalName, into: &buf)
+            FfiConverterString.write(proposalHash, into: &buf)
+            
+        
+        case let .cancel(proposer,proposalName):
+            writeInt(&buf, Int32(4))
+            FfiConverterString.write(proposer, into: &buf)
+            FfiConverterString.write(proposalName, into: &buf)
+            
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeMsigOp_lift(_ buf: RustBuffer) throws -> MsigOp {
+    return try FfiConverterTypeMsigOp.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeMsigOp_lower(_ value: MsigOp) -> RustBuffer {
+    return FfiConverterTypeMsigOp.lower(value)
+}
+
+
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
@@ -2227,6 +2956,106 @@ fileprivate struct FfiConverterSequenceTypeKeyAccount: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeMsigApproval: FfiConverterRustBuffer {
+    typealias SwiftType = [MsigApproval]
+
+    public static func write(_ value: [MsigApproval], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeMsigApproval.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [MsigApproval] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [MsigApproval]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeMsigApproval.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeMsigAuthStatus: FfiConverterRustBuffer {
+    typealias SwiftType = [MsigAuthStatus]
+
+    public static func write(_ value: [MsigAuthStatus], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeMsigAuthStatus.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [MsigAuthStatus] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [MsigAuthStatus]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeMsigAuthStatus.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeMsigEntry: FfiConverterRustBuffer {
+    typealias SwiftType = [MsigEntry]
+
+    public static func write(_ value: [MsigEntry], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeMsigEntry.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [MsigEntry] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [MsigEntry]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeMsigEntry.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeMsigProposalRow: FfiConverterRustBuffer {
+    typealias SwiftType = [MsigProposalRow]
+
+    public static func write(_ value: [MsigProposalRow], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeMsigProposalRow.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [MsigProposalRow] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [MsigProposalRow]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeMsigProposalRow.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeNftAsset: FfiConverterRustBuffer {
     typealias SwiftType = [NftAsset]
 
@@ -2348,6 +3177,31 @@ fileprivate struct FfiConverterSequenceTypeActionRequest: FfiConverterRustBuffer
         return seq
     }
 }
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeMsigInnerAction: FfiConverterRustBuffer {
+    typealias SwiftType = [MsigInnerAction]
+
+    public static func write(_ value: [MsigInnerAction], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeMsigInnerAction.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [MsigInnerAction] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [MsigInnerAction]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeMsigInnerAction.read(from: &buf))
+        }
+        return seq
+    }
+}
 public func accountInfo(endpoint: String, name: String)throws  -> AccountInfo  {
     return try  FfiConverterTypeAccountInfo_lift(try rustCallWithError(FfiConverterTypeCoreError_lift) {
         uniffiCallStatus in
@@ -2463,6 +3317,86 @@ public func isValidAccountName(name: String) -> Bool  {
         uniffiCallStatus in
     uniffi_lastro_core_fn_func_is_valid_account_name(
         FfiConverterString.lower(name),uniffiCallStatus
+    )
+})
+}
+/**
+ * Quem precisaria aprovar uma proposta que age como `actor@permission`.
+ */
+public func msigPlan(endpoint: String, actor: String, permission: String)throws  -> MsigPlan  {
+    return try  FfiConverterTypeMsigPlan_lift(try rustCallWithError(FfiConverterTypeCoreError_lift) {
+        uniffiCallStatus in
+    uniffi_lastro_core_fn_func_msig_plan(
+        FfiConverterString.lower(endpoint),
+        FfiConverterString.lower(actor),
+        FfiConverterString.lower(permission),uniffiCallStatus
+    )
+})
+}
+/**
+ * Monta approve/unapprove/exec/cancel assinado por `actor@permission`, relendo a proposta.
+ */
+public func msigPrepare(endpoint: String, chainId: String, actor: String, permission: String, op: MsigOp)throws  -> MsigPrepared  {
+    return try  FfiConverterTypeMsigPrepared_lift(try rustCallWithError(FfiConverterTypeCoreError_lift) {
+        uniffiCallStatus in
+    uniffi_lastro_core_fn_func_msig_prepare(
+        FfiConverterString.lower(endpoint),
+        FfiConverterString.lower(chainId),
+        FfiConverterString.lower(actor),
+        FfiConverterString.lower(permission),
+        FfiConverterTypeMsigOp_lower(op),uniffiCallStatus
+    )
+})
+}
+/**
+ * Monta um `propose` com a transação interna e as aprovações pedidas tiradas da autoridade-alvo.
+ */
+public func msigPreparePropose(endpoint: String, chainId: String, proposer: String, proposerPermission: String, targetActor: String, targetPermission: String, actions: [MsigInnerAction], proposalName: String, expireSeconds: UInt32)throws  -> MsigPrepared  {
+    return try  FfiConverterTypeMsigPrepared_lift(try rustCallWithError(FfiConverterTypeCoreError_lift) {
+        uniffiCallStatus in
+    uniffi_lastro_core_fn_func_msig_prepare_propose(
+        FfiConverterString.lower(endpoint),
+        FfiConverterString.lower(chainId),
+        FfiConverterString.lower(proposer),
+        FfiConverterString.lower(proposerPermission),
+        FfiConverterString.lower(targetActor),
+        FfiConverterString.lower(targetPermission),
+        FfiConverterSequenceTypeMsigInnerAction.lower(actions),
+        FfiConverterString.lower(proposalName),
+        FfiConverterUInt32.lower(expireSeconds),uniffiCallStatus
+    )
+})
+}
+/**
+ * Uma proposta: transação interna decodificada, aprovações e prévia do limiar.
+ */
+public func msigProposal(endpoint: String, chainId: String, proposer: String, proposalName: String)throws  -> MsigProposal  {
+    return try  FfiConverterTypeMsigProposal_lift(try rustCallWithError(FfiConverterTypeCoreError_lift) {
+        uniffiCallStatus in
+    uniffi_lastro_core_fn_func_msig_proposal(
+        FfiConverterString.lower(endpoint),
+        FfiConverterString.lower(chainId),
+        FfiConverterString.lower(proposer),
+        FfiConverterString.lower(proposalName),uniffiCallStatus
+    )
+})
+}
+/**
+ * Propostas abertas de um proponente (escopo das tabelas do eosio.msig).
+ */
+public func msigProposals(endpoint: String, proposer: String)throws  -> [MsigProposalRow]  {
+    return try  FfiConverterSequenceTypeMsigProposalRow.lift(try rustCallWithError(FfiConverterTypeCoreError_lift) {
+        uniffiCallStatus in
+    uniffi_lastro_core_fn_func_msig_proposals(
+        FfiConverterString.lower(endpoint),
+        FfiConverterString.lower(proposer),uniffiCallStatus
+    )
+})
+}
+public func msigRandomProposalName() -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_lastro_core_fn_func_msig_random_proposal_name(uniffiCallStatus
     )
 })
 }
@@ -2640,6 +3574,24 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_lastro_core_checksum_func_is_valid_account_name() != 20243) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_lastro_core_checksum_func_msig_plan() != 57106) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_lastro_core_checksum_func_msig_prepare() != 21786) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_lastro_core_checksum_func_msig_prepare_propose() != 42106) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_lastro_core_checksum_func_msig_proposal() != 64963) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_lastro_core_checksum_func_msig_proposals() != 2561) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_lastro_core_checksum_func_msig_random_proposal_name() != 1424) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_lastro_core_checksum_func_nft_assets() != 15309) {

@@ -9,6 +9,7 @@ pub mod error;
 pub mod esr;
 pub mod http;
 pub mod keys;
+pub mod msig;
 pub mod ser;
 pub mod tx;
 pub mod vault;
@@ -17,6 +18,7 @@ pub use anchor::{AnchorBackup, AnchorNetwork, AnchorWallet};
 pub use atomic::{NftAsset, NftTransfer};
 pub use chain::{AccountInfo, ChainInfo, KeyAccount, PermissionInfo, PreparedTx, ResourceUsage, SignedTx};
 pub use error::CoreError;
+pub use msig::{MsigApproval, MsigAuthStatus, MsigEntry, MsigInnerAction, MsigOp, MsigPlan, MsigPrepared, MsigProposal, MsigProposalRow};
 pub use tx::{ActionRequest, ActionSummary, SummaryField};
 
 use error::Result;
@@ -227,6 +229,57 @@ pub fn esr_complete(uri: String, signed_tx: SignedTx, actor: String, permission:
 #[uniffi::export]
 pub fn esr_reject(uri: String) {
     esr::reject(&uri)
+}
+
+// ---------- multisig (eosio.msig) ----------
+
+/// Propostas abertas de um proponente (escopo das tabelas do eosio.msig).
+#[uniffi::export]
+pub fn msig_proposals(endpoint: String, proposer: String) -> Result<Vec<MsigProposalRow>> {
+    msig::list(&endpoint, &proposer)
+}
+
+/// Uma proposta: transação interna decodificada, aprovações e prévia do limiar.
+#[uniffi::export]
+pub fn msig_proposal(endpoint: String, chain_id: String, proposer: String, proposal_name: String) -> Result<MsigProposal> {
+    msig::proposal(&endpoint, &chain_id, &proposer, &proposal_name)
+}
+
+/// Quem precisaria aprovar uma proposta que age como `actor@permission`.
+#[uniffi::export]
+pub fn msig_plan(endpoint: String, actor: String, permission: String) -> Result<MsigPlan> {
+    msig::plan_for(&endpoint, &actor, &permission)
+}
+
+/// Monta approve/unapprove/exec/cancel assinado por `actor@permission`, relendo a proposta.
+#[uniffi::export]
+pub fn msig_prepare(endpoint: String, chain_id: String, actor: String, permission: String, op: MsigOp) -> Result<MsigPrepared> {
+    msig::prepare(&endpoint, &chain_id, &actor, &permission, &op)
+}
+
+/// Monta um `propose` com a transação interna e as aprovações pedidas tiradas da autoridade-alvo.
+#[uniffi::export]
+#[allow(clippy::too_many_arguments)]
+pub fn msig_prepare_propose(
+    endpoint: String,
+    chain_id: String,
+    proposer: String,
+    proposer_permission: String,
+    target_actor: String,
+    target_permission: String,
+    actions: Vec<MsigInnerAction>,
+    proposal_name: String,
+    expire_seconds: u32,
+) -> Result<MsigPrepared> {
+    msig::prepare_propose(
+        &endpoint, &chain_id, &proposer, &proposer_permission, &target_actor, &target_permission,
+        &actions, &proposal_name, expire_seconds,
+    )
+}
+
+#[uniffi::export]
+pub fn msig_random_proposal_name() -> String {
+    msig::random_name()
 }
 
 // ---------- Android: chaves embrulhadas pelo Keystore do aparelho ----------

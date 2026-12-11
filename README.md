@@ -10,7 +10,7 @@ A native wallet for Antelope chains (WAX, EOS, Telos and any other you add), foc
 - `app/`: SwiftUI interface for macOS 26+, with Liquid Glass. Talks to the core through UniFFI.
 - `android/`: Kotlin interface with Jetpack Compose (Android 11+, arm64). Same core.
 - `i18n/`: interface text in 10 languages (Portuguese, English, Spanish, Simplified Chinese, Hindi, Arabic, French, Russian, Japanese, German).
-- `brand/` and `design/`: logo, icon and the color system ([design/colors.md](design/colors.md)).
+- `brand/` and `design/`: logo, icon, the color system ([design/colors.md](design/colors.md)) and how multisig works ([design/multisig.md](design/multisig.md)).
 
 The screenshots in this guide use a WAX Testnet account.
 
@@ -78,7 +78,21 @@ A signing request shows every action and every field. If the request touches the
 
 Lastro refuses anything it cannot fully decode, requests for another chain, delayed transactions, and callbacks to anything that is not `https`.
 
-### 7. Permissions, networks and settings
+### 7. Multisig
+
+Accounts whose permission needs more than one signature (for example, 2 of 3 accounts) work through `eosio.msig` proposals. The **Multisig** tab lists the proposals made by the current account and opens anyone's proposal by proposer and name.
+
+- **Propose:** when the account cannot sign alone, the send sheet offers **Propose instead of sending**. Lastro works out which accounts must approve and refuses a proposal whose threshold cannot be reached.
+- **Approve:** the proposal screen shows the inner transaction decoded action by action, the proposal hash, and how far each permission is from its threshold. Your approval carries that hash, so the chain refuses it if the proposal was swapped after you looked.
+- **Execute** once the threshold is reached, **withdraw** your approval, or **cancel** a proposal you made.
+
+| macOS | Android |
+|---|---|
+| ![Multisig on macOS](docs/img/mac/6-multisig.png) | <img src="docs/img/android/10-multisig-proposal.png" width="260" alt="Proposal on Android"> |
+
+Without an indexer Lastro cannot find, on its own, other people's proposals that ask for your approval: open them with the proposer and the name you were sent. Rules, threats and what is left out: [design/multisig.md](design/multisig.md).
+
+### 8. Permissions, networks and settings
 
 The **Permissions** screen shows each permission with its threshold, keys and linked accounts.
 
@@ -89,6 +103,14 @@ WAX, WAX Testnet, EOS and Telos come preconfigured. On Android, **Settings** hol
 | macOS | Android |
 |---|---|
 | ![Networks on macOS](docs/img/mac/5-networks.png) | <img src="docs/img/android/4-settings.png" width="260" alt="Settings on Android"> |
+
+### 9. Languages
+
+The interface follows the system language: Portuguese, English, Spanish, Simplified Chinese, Hindi, Arabic (right to left), French, Russian, Japanese and German. On Android you can also pick a language for Lastro alone in the system's app settings. Account names, actions and amounts always read left to right.
+
+<img src="docs/img/android/12-languages.png" width="600" alt="German, Japanese and Arabic">
+
+To help translate, see [i18n/TRANSLATING.md](i18n/TRANSLATING.md).
 
 ## How security works
 
@@ -140,6 +162,12 @@ Tests against WAX (read-only, nothing is broadcast). They compare the bytes prod
 cd core && cargo test --test live -- --ignored --nocapture
 ```
 
+Multisig end to end on WAX Testnet (this one **broadcasts** on the testnet; see the header of `core/tests/msig_testnet.rs` for the accounts and keys it needs):
+
+```bash
+cd core && cargo test --test msig_testnet -- --ignored --nocapture
+```
+
 Translations (every key present in all 10 languages, with matching placeholders):
 
 ```bash
@@ -155,7 +183,7 @@ python3 tools/i18n.py check
 
 ## Not there yet
 
-- Multisig (`eosio.msig`): in development.
+- Multisig: discovering other people's proposals (needs an indexer), off-chain partial signatures, and authorities more than one level deep.
 - Generic actions for any contract from its ABI (today: token transfer, NFT send and burn, and whatever a site requests).
 - Messages returned by the Rust core are in Portuguese or English only.
 - R1 / Secure Enclave keys and Ledger.

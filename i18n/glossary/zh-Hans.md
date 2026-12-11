@@ -23,6 +23,15 @@
 | signing request | pedido de assinatura | 签名请求 | |
 | threshold | limiar | 阈值 | |
 | Keychain | Keychain | Keychain | 不翻译 |
+| proposal | proposta | 提案 | Multisig (eosio.msig) |
+| propose | propor | 发起提案 | Multisig (eosio.msig) |
+| proposer | proponente | 提案人 | Multisig (eosio.msig) |
+| approve / approval | aprovar / aprovação | 批准 | Multisig (eosio.msig) |
+| withdraw approval | retirar aprovação | 撤回批准 | Multisig (eosio.msig) |
+| execute | executar | 执行 | Multisig (eosio.msig) |
+| weight | peso | 权重 | Multisig (eosio.msig) |
+| inner transaction | transação interna | 内部交易 | Multisig (eosio.msig) |
+| action | ação | 操作 | Multisig (eosio.msig) |
 
 ## 不翻译
 Lastro、Anchor、Anchor Link、WharfKit、Keychain、Touch ID、AtomicAssets、macOS、Android、Mac、JSON、NFT、WAX、`esr://`、`PVT_K1_`、`5…`；账户名、合约名、操作名、网络名。

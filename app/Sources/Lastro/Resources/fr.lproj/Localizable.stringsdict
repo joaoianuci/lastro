@@ -74,6 +74,42 @@
 			<string>%ld ignorés faute de données réseau.</string>
 		</dict>
 	</dict>
+	<key>msig_initial_actions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>%ld actions de la feuille d’envoi. La vérification montre chacune décodée.</string>
+			<key>one</key>
+			<string>%ld action de la feuille d’envoi. La vérification montre chacune décodée.</string>
+			<key>other</key>
+			<string>%ld actions de la feuille d’envoi. La vérification montre chacune décodée.</string>
+		</dict>
+	</dict>
+	<key>msig_valid_days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>many</key>
+			<string>Valide %ld jours</string>
+			<key>one</key>
+			<string>Valide %ld jour</string>
+			<key>other</key>
+			<string>Valide %ld jours</string>
+		</dict>
+	</dict>
 	<key>networks_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

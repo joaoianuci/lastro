@@ -26,6 +26,16 @@ Stil: neutral, ohne Du/Sie wo möglich (Infinitiv/Imperativ wie in deutschen App
 | fingerprint | digital | Fingerabdruck | |
 | send | enviar | senden | |
 | balance | saldo | Guthaben | |
+| proposal | proposta | Vorschlag (der) | Multisig (eosio.msig) |
+| propose | propor | vorschlagen | Multisig (eosio.msig) |
+| proposer | proponente | Vorschlagender | Multisig (eosio.msig) |
+| approve / approval | aprovar / aprovação | genehmigen / Genehmigung | Multisig (eosio.msig) |
+| withdraw approval | retirar aprovação | Genehmigung zurückziehen | Multisig (eosio.msig) |
+| execute | executar | ausführen | Multisig (eosio.msig) |
+| threshold | limiar | Schwelle | Multisig (eosio.msig) |
+| weight | peso | Gewicht | Multisig (eosio.msig) |
+| inner transaction | transação interna | innere Transaktion | Multisig (eosio.msig) |
+| action | ação | Aktion | Multisig (eosio.msig) |
 
 Nicht übersetzen: Lastro, Anchor, Anchor Link, WharfKit, Keychain, Touch ID, AtomicAssets, macOS, Android, Mac, JSON, Ledger, Chain-ID (Schreibweise mit Bindestrich), Mint, Schema, Template, esr://, PVT_K1_, 5….
 

@@ -19,6 +19,16 @@
 | site | site | Not "website", not "dApp" |
 | pedido | request | |
 | NÃO TEM VOLTA | IRREVERSIBLE | badge_irreversible |
+| proposta | proposal | Multisig (eosio.msig) |
+| propor | propose | Multisig (eosio.msig) |
+| proponente | proposer | Multisig (eosio.msig) |
+| aprovar / aprovação | approve / approval | Multisig (eosio.msig) |
+| retirar aprovação | withdraw approval | Multisig (eosio.msig) |
+| executar | execute | Multisig (eosio.msig) |
+| limiar | threshold | Multisig (eosio.msig) |
+| peso | weight | Multisig (eosio.msig) |
+| transação interna | inner transaction | Multisig (eosio.msig) |
+| ação | action | Multisig (eosio.msig) |
 
 ## Conventions
 - Sentence case for buttons and titles ("Add account").

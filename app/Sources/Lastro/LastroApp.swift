@@ -59,7 +59,7 @@ struct LastroApp: App {
 }
 
 enum Pane: String, CaseIterable, Identifiable {
-    case wallet, nfts, history, permissions, sites, networks
+    case wallet, nfts, history, permissions, multisig, sites, networks
     var id: String { rawValue }
     var title: String {
         switch self {
@@ -67,6 +67,7 @@ enum Pane: String, CaseIterable, Identifiable {
         case .nfts: L("nfts")
         case .history: L("nft_history")
         case .permissions: L("permissions")
+        case .multisig: L("tab_multisig")
         case .sites: L("sites")
         case .networks: L("networks")
         }
@@ -77,6 +78,7 @@ enum Pane: String, CaseIterable, Identifiable {
         case .nfts: "square.grid.2x2"
         case .history: "clock.arrow.circlepath"
         case .permissions: "key.horizontal"
+        case .multisig: "person.2.circle"
         case .sites: "link"
         case .networks: "network"
         }
@@ -164,6 +166,7 @@ struct RootView: View {
             case .nfts: NFTsView()
             case .history: NFTHistoryView()
             case .permissions: PermissionsView()
+            case .multisig: MultisigView()
             case .sites: SitesView()
             case .networks: NetworksView()
             }
