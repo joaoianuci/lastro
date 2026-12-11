@@ -154,5 +154,20 @@ Result:
 A second ignored test (`open_proposal_for_screenshots`) leaves a proposal open at 1 of 2; the
 screenshots above show it on both apps, in English.
 
-Not exercised yet: the on-screen buttons (Touch ID and fingerprint). The tests call the same core
-functions (`sign_with`, `broadcast`) the screens call, but not the screens themselves.
+### Through the Android buttons, with a fingerprint (2026-12-11)
+
+A key generated inside the test app (Lastro Dev) on a Galaxy A55 was added to `lastromsig1b@active`
+(`add_phone_key_to_b`), next to the Mac key. Then, on the phone, only through the screens:
+
+- opened `lastromsig1a/lastrov4aivt` by proposer and name; the review showed the inner transfer and
+  "the approved hash is the hash of these bytes";
+- **Approve** → Sign → fingerprint → Broadcast: the chain recorded `lastromsig1b` as approved (2 of 2);
+- **Execute** → Sign → fingerprint → Broadcast: `lastromsig1v` went from 9 to 8 WAX and the proposal
+  left the table.
+
+Seen along the way: the transaction is built when the review opens and is valid for 2 minutes. A first
+attempt waited longer than that between opening the review and tapping Broadcast, and the chain refused
+it as `expired transaction`; closing the sheet and approving again worked. Rebuilding the transaction
+when it has expired is a possible improvement.
+
+Not exercised yet: Touch ID on the Mac for multisig operations.

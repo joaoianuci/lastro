@@ -274,3 +274,26 @@ fn open_proposal_for_screenshots() {
     println!("open proposal {A}/{name}: {:?}", p.auth.iter().map(|s| (s.approved_weight, s.threshold)).collect::<Vec<_>>());
     assert!(!p.executable);
 }
+
+/// Acrescenta uma chave gerada no celular (app de teste) a lastromsig1b@active, para aprovar e
+/// executar pelos botões com a digital. A chave do Mac continua valendo. Transmite no testnet.
+///   LASTRO_PHONE_KEY=EOS... cargo test --test msig_testnet add_phone_key -- --ignored --nocapture
+#[test]
+#[ignore]
+fn add_phone_key_to_b() {
+    std::env::set_var("LASTRO_KEYCHAIN_SERVICE", "app.lastro.wallet.dev.msig");
+    let phone = PublicKey::parse(&std::env::var("LASTRO_PHONE_KEY").expect("LASTRO_PHONE_KEY")).unwrap();
+    let b_info = chain::get_account(NODE, B).unwrap();
+    let current = b_info.permissions.iter().find(|p| p.name == "active").unwrap().keys.clone();
+    if current.contains(&phone.to_legacy()) {
+        println!("a chave do celular já está em {B}@active");
+        return;
+    }
+    let kb = vault::load(&current[0]).unwrap();
+    let mut keys = vec![kb.public(), phone];
+    keys.sort_by(|x, y| x.0.cmp(&y.0));
+    let refs: Vec<&PublicKey> = keys.iter().collect();
+    push(B, "owner", vec![updateauth(B, "active", "owner", 1, &refs, &[])], &kb);
+    let after = chain::get_account(NODE, B).unwrap();
+    println!("{B}@active: {:?}", after.permissions.iter().find(|p| p.name == "active").unwrap().keys);
+}
